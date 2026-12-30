@@ -282,11 +282,15 @@ return {
       'jdtls',       -- Requires Java runtime
       'solargraph',  -- Ruby LSP with installation issues
     }
+    if vim.fn.executable 'go' == 0 then
+      table.insert(excluded_servers, 'gopls')
+    end
     ensure_installed = vim.tbl_filter(function(item)
       return not vim.tbl_contains(excluded_servers, item)
     end, ensure_installed)
     vim.list_extend(ensure_installed, {
       'stylua', -- Used to format Lua code
+      'tree-sitter-cli',
     })
     require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
